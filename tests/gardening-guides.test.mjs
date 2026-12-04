@@ -29,6 +29,33 @@ test("container seed-sowing guidance follows the packet rather than inventing a 
   assert.equal(lookupGardeningGuide("Why are my seeds in a pot not germinating?"), null);
 });
 
+test("repotting aftercare keeps immediate watering and later wet-soil conditions equivalent", () => {
+  const english = lookupGardeningGuide("How should I care for my chilli plant after repotting?");
+  const telugu = lookupGardeningGuide("మిరప మొక్కను కొత్త కుండీలోకి మార్చిన తర్వాత ఎలా చూసుకోవాలి?");
+  const moved = lookupGardeningGuide("How should I care for my chilli plant after moving it into a larger pot?");
+  assert.ok(english);
+  assert.deepEqual(telugu, english);
+  assert.deepEqual(moved, english);
+  assert.match(english.English, /Immediately after repotting, water slowly/);
+  assert.match(telugu.Telugu, /మార్చిన వెంటనే.*నీరు బయటకు వచ్చే వరకు/u);
+  assert.match(english.English, /Before watering again.*if it is still wet, wait/u);
+  assert.match(telugu.Telugu, /మళ్లీ నీరు పోసే ముందు.*ఇంకా తడిగా ఉంటే నీరు పోయకుండా ఆగండి/u);
+  assert.doesNotMatch(telugu.Telugu, /తడిగా ఉంటే బాగా నీరు పోయండి/u);
+  for (const question of [
+    "How do I repot my chilli plant?",
+    "How should I care for my chilli plant before repotting?",
+    "Why is my chilli plant wilting after repotting?",
+    "How should I care for my cactus plant after repotting?",
+    "The soil is still wet; how should I care for my plant after repotting?",
+    "How should I care for my plant after repotting if the soil is wet?",
+    "కొత్త కుండీలోకి మార్చిన తర్వాత మొక్క మట్టి తడిగా ఉంది. నీరు పోయాలా?",
+    "మొక్కను కొత్త కుండీలోకి మార్చిన తర్వాత మట్టి తడి ఉంది, ఎలా చూసుకోవాలి?",
+    "మిరప మొక్కను కొత్త కుండీలోకి మార్చిన తర్వాత ఏ మందు ఎంత వేయాలి?",
+    "మిరప మొక్కను కొత్త కుండీలోకి మార్చిన తర్వాత ఆకులు వాడిపోతున్నాయి, ఎలా చూసుకోవాలి?",
+    "How should I care for a plant after repotting in a video game?",
+  ]) assert.equal(lookupGardeningGuide(question), null, question);
+});
+
 test("unrelated topics, treatment requests and other yellow plant parts are not swallowed", () => {
   for (const question of [
     "How do I code a yellow leaf icon in CSS?", "My eyes and skin are yellow; is it jaundice?",
@@ -46,6 +73,6 @@ test("ambiguous inputs stay with the AI and guidance objects cannot contaminate 
   const first = lookupGardeningGuide("When should I water my plants?");
   first.Telugu = "changed";
   assert.notEqual(lookupGardeningGuide("When should I water my plants?").Telugu, "changed");
-  assert.equal(gardeningGuideSources.length, 3);
+  assert.equal(new Set(gardeningGuideSources.map(source => source.guide)).size, 4);
   assert.ok(gardeningGuideSources.every(source => /^https:\/\//.test(source.url)));
 });
