@@ -46,6 +46,24 @@ test("reports network failures and bounded request timeouts", async () => {
   }) }), { code: "timeout" });
 });
 
+test("a first answer and transcription can complete after a minute-long service startup", async (context) => {
+  context.mock.timers.enable({ apis: ["setTimeout"] });
+  const signals = [];
+  const fetchImpl = (url, { signal }) => {
+    signals.push(signal);
+    return new Promise((resolve) => setTimeout(() => resolve(jsonResponse(
+      url.includes("/api/transcribe") ? { text: "టమాటా మొక్కకు నీరు ఎప్పుడు పోయాలి?" } : { answer: "Check the soil before watering." },
+    )), 60_000));
+  };
+  const answer = request({ fetchImpl });
+  const transcript = transcribeGardening({ audio: new Blob(["recording"], { type: "audio/webm" }), language: "Telugu", fetchImpl });
+  context.mock.timers.tick(50_000);
+  assert.ok(signals.every((signal) => !signal.aborted), "cold-start requests remain pending after 50 seconds");
+  context.mock.timers.tick(10_000);
+  assert.equal(await answer, "Check the soil before watering.");
+  assert.equal(await transcript, "టమాటా మొక్కకు నీరు ఎప్పుడు పోయాలి?");
+});
+
 test("cancellation stops the request and remains distinguishable from a failure", async () => {
   const controller = new AbortController();
   let fetchCount = 0;

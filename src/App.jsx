@@ -28,6 +28,7 @@ const messages = {
     empty: "Please enter a gardening question.",
     long: "Please keep your question within 2,000 characters.",
     loading: "Getting gardening advice…",
+    firstRequestWait: "The first request may take about a minute while the service starts. Please wait; you can cancel at any time.",
     network: "Unable to reach the AI service. Check your connection and try again.",
     timeout: "The AI service took too long to reply. Please try again.",
     invalid_response: "The AI service returned an unreadable answer. Please try again.",
@@ -76,6 +77,7 @@ const messages = {
     empty: "దయచేసి తోటకు సంబంధించిన ప్రశ్నను నమోదు చేయండి.",
     long: "దయచేసి మీ ప్రశ్నను 2,000 అక్షరాలలోపు ఉంచండి.",
     loading: "తోటపని సలహా కోసం వేచి ఉండండి…",
+    firstRequestWait: "మొదటిసారి సేవ ప్రారంభమవడానికి సుమారు ఒక నిమిషం పట్టవచ్చు. దయచేసి వేచి ఉండండి; కావాలంటే రద్దు చేయవచ్చు.",
     network: "AI సేవను చేరుకోలేకపోయాము. ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
     timeout: "సమాధానం రావడానికి ఎక్కువ సమయం పట్టింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
     invalid_response: "సమాధానాన్ని చదవలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
@@ -524,7 +526,7 @@ function App() {
                 <form onSubmit={(event) => { event.preventDefault(); void handleAsk(); }}><label htmlFor="gardening-question">{say("మీ ప్రశ్న", "Your question")}</label><textarea id="gardening-question" value={question} maxLength={2000} disabled={loading || voiceOpen} onChange={(event) => setQuestion(event.target.value)} placeholder={say("ఉదా: టమాటా మొక్కకు నీరు ఎప్పుడు పోయాలి?", "For example: When should I water a tomato plant?")} /><button className="ask-btn" disabled={loading || voiceOpen || !online || !question.trim()}>{say("సమాధానం చెప్పండి", "Get an answer")}</button></form>
               </details>
             </section>
-            {loading && <section className="request-status" role="status"><span className="loading-dots" aria-hidden="true">● ● ●</span><h2>{say("మీ ప్రశ్నకు సమాధానం సిద్ధం చేస్తున్నాం", "Preparing your answer")}</h2><p>{say("కొన్ని క్షణాలు వేచి ఉండండి.", "Please wait a few moments.")}</p><button className="secondary-button" onClick={() => { cancelWork(); setError(""); }}>{say("ఆపండి", "Cancel")}</button></section>}
+            {loading && <section className="request-status" role="status"><span className="loading-dots" aria-hidden="true">● ● ●</span><h2>{say("మీ ప్రశ్నకు సమాధానం సిద్ధం చేస్తున్నాం", "Preparing your answer")}</h2><p>{text.firstRequestWait}</p><button className="secondary-button" onClick={() => { cancelWork(); setError(""); }}>{say("ఆపండి", "Cancel")}</button></section>}
             {error && <section className="assistant-error" role="alert"><p>{error}</p><button className="secondary-button" onClick={() => void handleAsk()} disabled={loading || !online}>{say("మళ్లీ ప్రయత్నించండి", "Try again")}</button><button className="secondary-button" onClick={() => revealTyping()}>{say("ప్రశ్నను మార్చండి", "Edit question")}</button></section>}
             {answers && <section className="answers-section" aria-live="polite" aria-label={say("మీ ప్రశ్నకు సమాధానం", "Answer to your question")}>
               <p className="asked-question">{say("మీ ప్రశ్న: ", "Your question: ")}{answeredQuestion}</p>
@@ -555,7 +557,7 @@ function App() {
       }}>
         <p className="voice-mode-label">{say("వాయిస్ ప్రారంభమైంది", "Voice mode activated")}</p><div className={"voice-indicator " + (voiceMode === "recording" ? "listening" : "")} aria-hidden="true">{voiceMode === "review" ? "✅" : "🎤"}</div><h2 id="voice-title">{voiceTitle}</h2>
         {["ready", "error"].includes(voiceMode) && <VoiceLanguageOptions language={language} onChange={(next) => chooseLanguage(next, true)} />}
-        <p className="voice-stage-message" role={voiceError ? "alert" : "status"}>{voiceError || (voiceMode === "permission" ? say("ఫోన్ అనుమతి అడిగితే Allow / అనుమతించు నొక్కండి.", "Choose Allow when your phone asks for microphone permission.") : voiceMode === "transcribing" ? say("ఒక్క క్షణం వేచి ఉండండి. మీ ప్రశ్నను రాస్తున్నాం.", "Please wait while we write down your question.") : voiceMode === "recording" ? say("ఫోనుకు దగ్గరగా ఒక్క ప్రశ్న చెప్పండి.", "Speak one question clearly near your phone.") : voiceMode === "review" ? say("తప్పుంటే మార్చండి లేదా మళ్లీ చెప్పండి.", "Correct any mistake or record again.") : text.ready)}</p>
+        <p className="voice-stage-message" role={voiceError ? "alert" : "status"}>{voiceError || (voiceMode === "permission" ? say("ఫోన్ అనుమతి అడిగితే Allow / అనుమతించు నొక్కండి.", "Choose Allow when your phone asks for microphone permission.") : voiceMode === "transcribing" ? `${say("మీ ప్రశ్నను రాస్తున్నాం.", "We are writing down your question.")} ${text.firstRequestWait}` : voiceMode === "recording" ? say("ఫోనుకు దగ్గరగా ఒక్క ప్రశ్న చెప్పండి.", "Speak one question clearly near your phone.") : voiceMode === "review" ? say("తప్పుంటే మార్చండి లేదా మళ్లీ చెప్పండి.", "Correct any mistake or record again.") : text.ready)}</p>
         {voiceMode === "recording" && <div className="recording-feedback">{meterRunning && <meter min="0" max="1" value={audioLevel} aria-label={say("మైకు శబ్దం", "Microphone sound level")} />}<p>{recordingSeconds} / 60 {say("సెకన్లు", "seconds")}</p>{meterRunning && recordingSeconds > 3 && !heardAudio && <p className="quiet-hint">{say("మాట స్పష్టంగా వినిపించాలంటే ఫోనుకు దగ్గరగా మాట్లాడండి.", "Move closer to the phone if your voice is quiet.")}</p>}</div>}
         {voiceMode === "review" && <div className="voice-review"><label htmlFor="voice-question">{text.recognizedQuestion}</label><textarea id="voice-question" value={transcript} maxLength={2000} onChange={(event) => { stopSpeaking(); setTranscript(event.target.value); setQuestion(event.target.value); setVoiceError(""); }} /><button className="secondary-button review-listen" onClick={() => speechState ? stopSpeaking() : void speakAnswer(transcript, language, sessionRef.current)}>{speechState ? say("వినడం ఆపండి", "Stop listening") : say("🔊 ప్రశ్నను వినండి", "🔊 Hear the recognized question")}</button>{recordedUrl && <details className="recording-check"><summary>{say("మీ అసలు మాట మళ్లీ వినండి", "Listen to the original recording")}</summary><audio ref={recordingPlaybackRef} id="recording-playback" controls src={recordedUrl} /></details>}</div>}
         {voiceMode === "permission" && <p className="permission-tip">{say("అనుమతి కనిపించకపోతే, బ్రౌజర్‌లో మైకు అనుమతి ఉందో చూడండి. టైప్ చేసి కూడా అడగవచ్చు.", "If no prompt appears, check microphone permission in your browser. You can also type your question.")}</p>}

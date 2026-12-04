@@ -72,6 +72,8 @@ This is not a completed field trial. A pilot on actual Android phones with villa
 
 ## Deploy on Render
 
+A free Render API service can sleep after inactivity. Its first request may take about a minute while it starts; the app allows up to 90 seconds and keeps Cancel available. See [Render free-service startup behavior](https://render.com/docs/free#spinning-down-on-idle).
+
 The existing deployment has a Static Site at `https://homegrowai-1.onrender.com` and a separate API at `https://homegrowai.onrender.com`. To keep these services, set the Static Site's `VITE_API_URL=https://homegrowai.onrender.com` before rebuilding. Setting the API's optional `FRONTEND_ORIGINS=https://homegrowai-1.onrender.com` allowlist is recommended. Deploy the updated code to both services. The combined Web Service option below is an alternative.
 
 The supplied dashboard link points to a Static Site. A Static Site serves the interface and cannot run `server.mjs`. Deploy the complete app as a **Web Service**, which can serve the interface and call Groq from Express. See [Render's Express deployment guide](https://render.com/docs/deploy-node-express-app) and [Static Sites documentation](https://render.com/docs/static-sites).

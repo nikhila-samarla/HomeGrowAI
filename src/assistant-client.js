@@ -52,7 +52,7 @@ function responseError(status, audio, code) {
   return "unavailable";
 }
 
-async function requestJson({ route, body, headers, apiUrl = "", signal, timeoutMs = 40000, fetchImpl = fetch, audio = false }) {
+async function requestJson({ route, body, headers, apiUrl = "", signal, timeoutMs = 90_000, fetchImpl = fetch, audio = false }) {
   const controller = new AbortController();
   let timedOut = false;
   const abort = () => controller.abort();
