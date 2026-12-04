@@ -1,190 +1,65 @@
-function Home() {
-  const features = [
-    {
-      icon: "🌱",
-      title: "Why HomeGrowAI?",
-      text: "We created HomeGrowAI to make home gardening easier and help people care for plants with confidence."
-    },
-    {
-      icon: "🤖",
-      title: "AI-Powered Guidance",
-      text: "Ask gardening questions and get helpful guidance about watering, sunlight, soil, fertilizers, pests and plant diseases."
-    },
-    {
-      icon: "🌿",
-      title: "Our Purpose",
-      text: "We want to encourage people to grow plants at home and create greener, healthier living spaces."
-    },
-    {
-      icon: "🌏",
-      title: "English & Telugu",
-      text: "Users can explore gardening guidance in English or Telugu, making plant care easier to understand."
-    }
-  ];
+import "./Home.css";
 
+const content = {
+  Telugu: {
+    title: "ఎలా ఉపయోగించాలి?",
+    intro: "మొక్కల గురించి మీ సందేహాన్ని తెలుగులో మాట్లాడి అడగండి. టైప్ చేసి కూడా అడగవచ్చు.",
+    stepsTitle: "ఈ నాలుగు పనులు చేయండి",
+    steps: [
+      ["🎤", "ముందుగా భాష ఎంచుకోండి", "పేజీ పైభాగంలో తెలుగు లేదా English ఎంచుకోండి. పెద్ద ‘మాట్లాడి అడగండి’ బటన్ నొక్కండి. అనుమతి అడిగితే Allow / అనుమతించు నొక్కండి."],
+      ["🗣️", "మీ ప్రశ్న చెప్పి ఆపండి", "‘ఇప్పుడు మాట్లాడండి’ అని కనిపించాక ఫోనుకు దగ్గరగా స్పష్టంగా మాట్లాడండి. పూర్తయ్యాక ‘చెప్పడం అయింది · ఆపండి’ నొక్కండి."],
+      ["✅", "ప్రశ్న సరిగా ఉందో చూడండి", "ప్రశ్న సరిగా ఉంటే ‘అవును · సమాధానం చెప్పండి’ నొక్కండి. తప్పుంటే మార్చండి లేదా ‘మళ్లీ చెప్పాలి’ నొక్కండి."],
+      ["🔊", "సమాధానం వినండి", "మళ్లీ వినడానికి ‘సమాధానం వినండి’ నొక్కండి. మరో భాషలో వివరణ కావాలంటే దాని పేరును నొక్కండి."],
+    ],
+    tipsTitle: "మాటలు సరిగా వినిపించాలంటే",
+    tips: ["టీవీ లేదా వాహనాల శబ్దం తక్కువగా ఉన్న చోట మాట్లాడండి.", "ఒక్కసారి ఒక చిన్న ప్రశ్న అడగండి. మొక్క పేరు కూడా చెప్పండి.", "ఉదాహరణ: ‘నా టమాటా ఆకులు పసుపుగా ఉన్నాయి. ఏం చేయాలి?’"],
+    ask: "ప్రశ్న అడిగే పేజీకి వెళ్లండి",
+    note: "మాట్లాడలేకపోతే ప్రశ్నను టైప్ చేయండి. మీ తోటలోని మొక్కల వివరాలను ‘నా తోట’లో ఉంచుకోవచ్చు.",
+  },
+  English: {
+    title: "How to use HomeGrowAI",
+    intro: "Speak your gardening question in Telugu or English. You can also type it.",
+    stepsTitle: "Follow these four steps",
+    steps: [
+      ["🎤", "Choose your language first", "Select Telugu or English at the top of the page. Tap the large Ask by voice button. Choose Allow if your phone asks for microphone access."],
+      ["🗣️", "Speak, then stop", "When Speak now appears, say your question clearly near the phone. Tap Finished speaking · Stop when you finish."],
+      ["✅", "Check your question", "If the question is right, tap Yes · get my answer. Correct a mistake or choose Record again if needed."],
+      ["🔊", "Listen to your answer", "Tap Listen to the answer to hear it again. Open the other language's explanation if you want it."],
+    ],
+    tipsTitle: "Help the app hear you clearly",
+    tips: ["Move away from loud televisions or traffic.", "Ask one short question at a time and include the plant's name.", "For example: ‘My tomato leaves are turning yellow. What should I do?’"],
+    ask: "Go to Ask",
+    note: "If you cannot speak, type your question. Use My Garden to keep details about your plants.",
+  },
+};
+
+function Home({ language = "Telugu", onAsk }) {
+  const text = content[language] || content.Telugu;
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "#f4f7ec",
-      color: "#20452b",
-      fontFamily: "Arial, sans-serif"
-    }}>
-     
-
-      <header style={{
-        padding: "65px 8%",
-        textAlign: "center",
-        background: "linear-gradient(135deg, #dcefd2, #f4f7ec)"
-      }}>
-        <p style={{
-          color: "#39804a",
-          fontWeight: "bold",
-          letterSpacing: "3px",
-          fontSize: "13px"
-        }}>
-          ABOUT OUR PROJECT
-        </p>
-
-        <h1 style={{
-          fontSize: "clamp(36px, 6vw, 60px)",
-          margin: "15px 0",
-          color: "#194b2b"
-        }}>
-          Growing a Greener <span style={{ color: "#3b8b4a" }}>Tomorrow</span>
-        </h1>
-
-        <p style={{
-          maxWidth: "720px",
-          margin: "0 auto",
-          lineHeight: 1.9,
-          color: "#4d6953",
-          fontSize: "17px"
-        }}>
-          HomeGrowAI is your AI-powered home gardening companion.
-          Learn how to grow and care for plants with simple guidance
-          in English and Telugu.
-        </p>
-      </header>
-
-      <main style={{
-        maxWidth: "1150px",
-        margin: "0 auto",
-        padding: "45px 22px"
-      }}>
-        <section style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: "28px",
-          alignItems: "center",
-          marginBottom: "55px"
-        }}>
-          <img
-            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85"
-            alt="Green plants growing in a home garden"
-            style={{
-              width: "100%",
-              height: "330px",
-              objectFit: "cover",
-              borderRadius: "22px",
-              boxShadow: "0 12px 30px #244d2c20"
-            }}
-          />
-
-          <div style={{ padding: "10px" }}>
-            <p style={{
-              color: "#39804a",
-              fontWeight: "bold",
-              letterSpacing: "2px"
-            }}>
-              OUR STORY
-            </p>
-
-            <h2 style={{ fontSize: "32px", color: "#194b2b" }}>
-              A little help can grow something beautiful.
-            </h2>
-
-            <p style={{ lineHeight: 1.9, color: "#506a55" }}>
-              Many people want to grow plants at home but may not know
-              where to begin or how to solve common gardening problems.
-              HomeGrowAI was created to make useful gardening knowledge
-              easier to access whenever people need it.
-            </p>
-
-            <p style={{ lineHeight: 1.9, color: "#506a55" }}>
-              By combining artificial intelligence with simple explanations,
-              our project helps users take small steps towards greener homes.
-            </p>
-          </div>
-        </section>
-
-        <section style={{ textAlign: "center", marginBottom: "25px" }}>
-          <p style={{
-            color: "#39804a",
-            fontWeight: "bold",
-            letterSpacing: "2px"
-          }}>
-            WHAT MAKES US SPECIAL
-          </p>
-          <h2 style={{ fontSize: "34px", marginTop: "8px" }}>
-            Gardening made simpler
-          </h2>
-        </section>
-
-        <section style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(225px, 1fr))",
-          gap: "20px"
-        }}>
-          {features.map((feature) => (
-            <article key={feature.title} style={{
-              background: "#ffffff",
-              borderRadius: "20px",
-              padding: "25px",
-              border: "1px solid #e0eadb",
-              boxShadow: "0 8px 25px #244d2c0d"
-            }}>
-              <div style={{ fontSize: "38px" }}>{feature.icon}</div>
-              <h3 style={{ color: "#27673a", marginBottom: "12px" }}>
-                {feature.title}
-              </h3>
-              <p style={{
-                lineHeight: 1.8,
-                color: "#5a705e",
-                fontSize: "14px"
-              }}>
-                {feature.text}
-              </p>
-            </article>
+    <main className="information-page howto-page" lang={language === "English" ? "en" : "te"}>
+      <div className="information-heading">
+        <span className="information-symbol" aria-hidden="true">🌱</span>
+        <h1>{text.title}</h1>
+        <p>{text.intro}</p>
+        {onAsk && <button type="button" className="information-ask" onClick={onAsk}><span aria-hidden="true">🎤 </span>{text.ask}</button>}
+      </div>
+      <section className="information-section" aria-labelledby="howto-steps">
+        <h2 id="howto-steps">{text.stepsTitle}</h2>
+        <ol className="howto-steps">
+          {text.steps.map(([icon, title, detail], index) => (
+            <li key={title}>
+              <span className="howto-step-number" aria-hidden="true">{index + 1}</span>
+              <div><h3><span aria-hidden="true">{icon} </span>{title}</h3><p>{detail}</p></div>
+            </li>
           ))}
-        </section>
-
-        <section style={{
-          marginTop: "45px",
-          padding: "35px 25px",
-          borderRadius: "22px",
-          textAlign: "center",
-          color: "#ffffff",
-          background: "linear-gradient(135deg, #286a3c, #17452a)"
-        }}>
-          <h2 style={{ fontSize: "30px" }}>Every plant makes a difference 🌍</h2>
-          
-
-          <p style={{ lineHeight: 1.8, maxWidth: "650px", margin: "12px auto" }}>
-            Our vision is to inspire more people to discover the joy of
-            gardening and build a greener future, one plant at a time.
-          </p>
-        </section>
-      </main>
-
-      <footer style={{
-        textAlign: "center",
-        padding: "25px",
-        color: "#55745d",
-        fontSize: "13px"
-      }}>
-        HomeGrowAI • Smart Gardening • Healthy Living • Greener Future
-      </footer>
-    </div>
+        </ol>
+      </section>
+      <section className="information-section information-tips" aria-labelledby="voice-tips">
+        <h2 id="voice-tips">{text.tipsTitle}</h2>
+        <ul>{text.tips.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+      </section>
+      <p className="information-note">{text.note}</p>
+    </main>
   );
 }
 

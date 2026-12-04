@@ -1,204 +1,56 @@
-function About({ onEnter }) {
-  const features = [
-    {
-      icon: "🌱",
-      title: "Why HomeGrowAI?",
-      text: "We created HomeGrowAI to make home gardening easier and help people care for plants with confidence."
-    },
-    {
-      icon: "🤖",
-      title: "AI-Powered Guidance",
-      text: "Ask gardening questions and get helpful guidance about watering, sunlight, soil, fertilizers, pests and plant diseases."
-    },
-    {
-      icon: "🌿",
-      title: "Our Purpose",
-      text: "We want to encourage people to grow plants at home and create greener, healthier living spaces."
-    },
-    {
-      icon: "🌏",
-      title: "English & Telugu",
-      text: "Users can explore gardening guidance in English or Telugu, making plant care easier to understand."
-    }
-  ];
+import "./Home.css";
 
+const content = {
+  Telugu: {
+    title: "HomeGrowAI గురించి",
+    intro: "ఇంట్లో మొక్కలు పెంచే వారికి సులభంగా సహాయం అందించడమే మా ఉద్దేశం.",
+    imageAlt: "ఇంటి దగ్గర పెంచుతున్న కూరగాయల తోట",
+    heading: "మీ ఇంటి తోటకు తోడు",
+    story: "మొక్కలకు నీరు ఎప్పుడు పోయాలి, ఎంత ఎండ అవసరం, ఆకులు ఎందుకు మారుతున్నాయి వంటి సందేహాలు అందరికీ వస్తాయి. అలాంటి ప్రశ్నలను తెలుగులో అడిగి అర్థమయ్యే సలహా పొందడానికి HomeGrowAI రూపొందించాము.",
+    features: [
+      ["🎤", "తెలుగులో మాట్లాడండి", "టైప్ చేయాల్సిన అవసరం లేకుండా మీ ప్రశ్నను మాట్లాడి చెప్పవచ్చు."],
+      ["🌱", "మొక్కల సంరక్షణ", "నీరు, ఎండ, మట్టి, ఎరువు, చీడపీడల గురించి ప్రశ్నలు అడగవచ్చు."],
+      ["🌏", "రెండు భాషల్లో సమాధానం", "తెలుగు, English రెండింటిలో వివరణ చూసుకోవచ్చు."],
+      ["🪴", "మీ తోట వివరాలు", "మీ మొక్కలను ‘నా తోట’లో చేర్చి వాటి పెరుగుదలను గమనించవచ్చు."],
+    ],
+    purposeTitle: "మా ఆశయం",
+    purpose: "కుటుంబాలు ఇంటి దగ్గర కూరగాయలు, పండ్లు, ఉపయోగపడే మొక్కలు పెంచుకునేలా ప్రోత్సహించడం. ఒక్కో మొక్కతో మన చుట్టూ పచ్చదనం పెంచుకుందాం.",
+    ask: "మాట్లాడి అడగండి",
+  },
+  English: {
+    title: "About HomeGrowAI",
+    intro: "We want to make help with home gardening easy to understand and use.",
+    imageAlt: "A vegetable garden growing near a home",
+    heading: "A helping hand for your home garden",
+    story: "Gardeners often have questions about watering, sunlight and changes in their plants. We created HomeGrowAI so people can ask those questions in Telugu or English and get simple gardening guidance.",
+    features: [
+      ["🎤", "Ask by speaking", "Say your question without needing to type it."],
+      ["🌱", "Help with plant care", "Ask about water, sunlight, soil, fertilizers, pests and plant problems."],
+      ["🌏", "Two languages", "Read explanations in both Telugu and English."],
+      ["🪴", "Keep your garden details", "Add plants to My Garden and track their growth."],
+    ],
+    purposeTitle: "Our purpose",
+    purpose: "We encourage families to grow vegetables, fruits and useful plants in the space around their homes. Every plant can help create a greener neighbourhood.",
+    ask: "Ask by voice",
+  },
+};
+
+function About({ language = "Telugu", onAsk }) {
+  const text = content[language] || content.Telugu;
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "#f4f7ec",
-      color: "#20452b",
-      fontFamily: "Arial, sans-serif"
-    }}>
-      
-
-      <header style={{
-        padding: "65px 8%",
-        textAlign: "center",
-        background: "linear-gradient(135deg, #dcefd2, #f4f7ec)"
-      }}>
-        <p style={{
-          color: "#39804a",
-          fontWeight: "bold",
-          letterSpacing: "3px",
-          fontSize: "13px"
-        }}>
-          ABOUT OUR PROJECT
-        </p>
-
-        <h1 style={{
-          fontSize: "clamp(36px, 6vw, 60px)",
-          margin: "15px 0",
-          color: "#194b2b"
-        }}>
-          Growing a Greener <span style={{ color: "#3b8b4a" }}>Tomorrow</span>
-        </h1>
-
-        <p style={{
-          maxWidth: "720px",
-          margin: "0 auto",
-          lineHeight: 1.9,
-          color: "#4d6953",
-          fontSize: "17px"
-        }}>
-          HomeGrowAI is your AI-powered home gardening companion.
-          Learn how to grow and care for plants with simple guidance
-          in English and Telugu.
-        </p>
-      </header>
-
-      <main style={{
-        maxWidth: "1150px",
-        margin: "0 auto",
-        padding: "45px 22px"
-      }}>
-        <section style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: "28px",
-          alignItems: "center",
-          marginBottom: "55px"
-        }}>
-          <img
-            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85"
-            alt="Green plants growing in a home garden"
-            style={{
-              width: "100%",
-              height: "330px",
-              objectFit: "cover",
-              borderRadius: "22px",
-              boxShadow: "0 12px 30px #244d2c20"
-            }}
-          />
-
-          <div style={{ padding: "10px" }}>
-            <p style={{
-              color: "#39804a",
-              fontWeight: "bold",
-              letterSpacing: "2px"
-            }}>
-              OUR STORY
-            </p>
-
-            <h2 style={{ fontSize: "32px", color: "#194b2b" }}>
-              A little help can grow something beautiful.
-            </h2>
-
-            <p style={{ lineHeight: 1.9, color: "#506a55" }}>
-              Many people want to grow plants at home but may not know
-              where to begin or how to solve common gardening problems.
-              HomeGrowAI was created to make useful gardening knowledge
-              easier to access whenever people need it.
-            </p>
-
-            <p style={{ lineHeight: 1.9, color: "#506a55" }}>
-              By combining artificial intelligence with simple explanations,
-              our project helps users take small steps towards greener homes.
-            </p>
-          </div>
-        </section>
-
-        <section style={{ textAlign: "center", marginBottom: "25px" }}>
-          <p style={{
-            color: "#39804a",
-            fontWeight: "bold",
-            letterSpacing: "2px"
-          }}>
-            WHAT MAKES US SPECIAL
-          </p>
-          <h2 style={{ fontSize: "34px", marginTop: "8px" }}>
-            Gardening made simpler
-          </h2>
-        </section>
-
-        <section style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(225px, 1fr))",
-          gap: "20px"
-        }}>
-          {features.map((feature) => (
-            <article key={feature.title} style={{
-              background: "#ffffff",
-              borderRadius: "20px",
-              padding: "25px",
-              border: "1px solid #e0eadb",
-              boxShadow: "0 8px 25px #244d2c0d"
-            }}>
-              <div style={{ fontSize: "38px" }}>{feature.icon}</div>
-              <h3 style={{ color: "#27673a", marginBottom: "12px" }}>
-                {feature.title}
-              </h3>
-              <p style={{
-                lineHeight: 1.8,
-                color: "#5a705e",
-                fontSize: "14px"
-              }}>
-                {feature.text}
-              </p>
-            </article>
-          ))}
-        </section>
-
-        <section style={{
-          marginTop: "45px",
-          padding: "35px 25px",
-          borderRadius: "22px",
-          textAlign: "center",
-          color: "#ffffff",
-          background: "linear-gradient(135deg, #286a3c, #17452a)"
-        }}>
-          <h2 style={{ fontSize: "30px" }}>Every plant makes a difference 🌍</h2>
-          <button
-  onClick={onEnter}
-  style={{
-    marginTop: "20px",
-    padding: "14px 28px",
-    border: "none",
-    borderRadius: "30px",
-    background: "#ffffff",
-    color: "#286a3c",
-    fontSize: "16px",
-    fontWeight: "bold",
-    cursor: "pointer"
-  }}
->
-  Enter HomeGrowAI →
-</button>
-          <p style={{ lineHeight: 1.8, maxWidth: "650px", margin: "12px auto" }}>
-            Our vision is to inspire more people to discover the joy of
-            gardening and build a greener future, one plant at a time.
-          </p>
-        </section>
-      </main>
-
-      <footer style={{
-        textAlign: "center",
-        padding: "25px",
-        color: "#55745d",
-        fontSize: "13px"
-      }}>
-        HomeGrowAI • Smart Gardening • Healthy Living • Greener Future
-      </footer>
-    </div>
+    <main className="information-page about-page" lang={language === "English" ? "en" : "te"}>
+      <div className="information-heading"><span className="information-symbol" aria-hidden="true">🌿</span><h1>{text.title}</h1><p>{text.intro}</p></div>
+      <section className="information-story">
+        <img src="/kitchen.jpg" alt={text.imageAlt} loading="lazy" decoding="async" width="720" height="480" />
+        <div><h2>{text.heading}</h2><p>{text.story}</p></div>
+      </section>
+      <div className="information-card-grid">
+        {text.features.map(([icon, title, detail]) => <section className="information-section" key={title}><span className="information-card-icon" aria-hidden="true">{icon}</span><h2>{title}</h2><p>{detail}</p></section>)}
+      </div>
+      <section className="information-section information-purpose"><h2>{text.purposeTitle}</h2><p>{text.purpose}</p>
+        {onAsk && <button type="button" className="information-ask" onClick={onAsk}><span aria-hidden="true">🎤 </span>{text.ask}</button>}
+      </section>
+    </main>
   );
 }
 

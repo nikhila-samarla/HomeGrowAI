@@ -1,0 +1,27 @@
+eSpeak NG browser fallback
+==========================
+
+The files under public/vendor/espeak-ng are the prebuilt eSpeak NG 1.49.1
+browser distribution linked by the official eSpeak NG Emscripten README:
+https://github.com/espeak-ng/espeak-ng/blob/master/emscripten/README.md
+
+Distribution source:
+https://github.com/pettarin/espeakng.js-cdn
+Pinned distribution commit: c023eaca5609b4523613f674d0ee67bd761502f1
+
+Engine and build source:
+https://github.com/espeak-ng/espeak-ng
+https://github.com/pettarin/espeak-ng/tree/emscripten
+
+Copyright notices in the upstream files are preserved. The engine is licensed
+under the GNU General Public License version 3 or, where the upstream notices
+specify it, any later version. The complete license is included at:
+public/vendor/espeak-ng/LICENSE
+
+Preserve these notices, the GPL license and access to corresponding upstream
+source/build instructions when redistributing the browser engine. The vendored
+files are unmodified; provenance.json records the source commit and file sizes.
+
+The backup voice uses compact formant synthesis. Its sound is synthetic and
+less natural than an installed native voice. It runs locally after downloading
+the worker and voice data; text is not sent to an additional speech service.

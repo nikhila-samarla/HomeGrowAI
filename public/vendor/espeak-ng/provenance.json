@@ -1,0 +1,34 @@
+{
+  "Source": "https://github.com/pettarin/espeakng.js-cdn",
+  "Commit": "c023eaca5609b4523613f674d0ee67bd761502f1",
+  "Files": [
+    {
+      "Name": "espeakng.js",
+      "Length": 1997,
+      "SHA256": "ca8aebbd7a38e19424412d16be3f98df208d9ed3c086e969cee3e0eff266d26c"
+    },
+    {
+      "Name": "espeakng.worker.data",
+      "Length": 2553388,
+      "SHA256": "a1a5de916d3f3d28babe3a0948d6eab84e793ae69e333974a918a69ddec32a67"
+    },
+    {
+      "Name": "espeakng.worker.js",
+      "Length": 776339,
+      "SHA256": "27dbae622e8dbd2b4f5def07208db1c557554148b83a99bacba37419031e2e2e"
+    },
+    {
+      "Name": "LICENSE",
+      "Length": 35147,
+      "SHA256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "Name": "VERSION",
+      "Length": 7,
+      "SHA256": "0f06ce7b7a1d917dbf6b159f5c3a3322ff8d82165989b7c8742fef8b3612f8db"
+    }
+  ],
+  "DocumentedBy": "https://github.com/espeak-ng/espeak-ng/blob/master/emscripten/README.md",
+  "Version": "1.49.1",
+  "License": "GPL-3.0-or-later (preserved upstream notices and LICENSE)"
+}

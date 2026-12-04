@@ -1,139 +1,23 @@
 import "./TraditionalGardening.css";
 
-function TraditionalGardening() {
-  return (
-    <div className="traditional-page" id="traditional-section">
+const practices = [
+  { image: "traditional.jpg", en: ["Start near your home", "Choose a place with suitable sunlight. Start with familiar plants such as tomato, brinjal, chilli or curry leaves."], te: ["ఇంటి దగ్గర తోట మొదలుపెట్టండి", "మొక్కకు సరిపడా ఎండ వచ్చే చోటును ఎంచుకోండి. టమాటా, వంకాయ, మిరప లేదా కరివేపాకుతో మొదలుపెట్టవచ్చు."] },
+  { image: "compost.jpg", en: ["Use well-rotted compost", "Mix fully decomposed compost into the soil. Compost can be made from dry leaves and suitable vegetable scraps. Do not put fresh manure directly on edible leaves."], te: ["బాగా మగ్గిన కంపోస్టు వాడండి", "మట్టిలో బాగా మగ్గిన కంపోస్టు కలపండి. ఎండిన ఆకులు, కూరగాయ తొక్కలతో కంపోస్టు తయారు చేయవచ్చు. పచ్చి పేడను తినే ఆకులపై నేరుగా వేయకండి."] },
+  { image: "save.jpg", en: ["Save healthy seeds", "Collect mature seeds from healthy plants. Dry them well and keep them in a labelled, dry container for the next season."], te: ["మంచి విత్తనాలు దాచుకోండి", "ఆరోగ్యంగా ఉన్న మొక్కల నుంచి బాగా ముదిరిన విత్తనాలు తీసుకోండి. బాగా ఆరబెట్టి, పేరు రాసిన పొడి డబ్బాలో దాచండి."] },
+  { image: "pest-control.jpg", en: ["Check leaves for pests", "Look under the leaves regularly. Remove badly damaged leaves. If using a neem product, follow its label and test it on a small area first."], te: ["ఆకుల కింద పురుగులు చూడండి", "ఆకుల కింద తరచూ చూడండి. బాగా దెబ్బతిన్న ఆకులను తీసేయండి. వేప మందు వాడితే ప్యాకెట్ సూచనలు పాటించి, ముందుగా కొద్దిపాటి ఆకులపై పరీక్షించండి."] },
+  { image: "water.jpg", en: ["Check the soil before watering", "Touch the soil to check its moisture. Water near the roots when needed, preferably in the morning. Let extra water drain away."], te: ["మట్టి చూసి నీరు పోయండి", "మట్టిని తాకి తేమ ఉందో చూడండి. అవసరమైనప్పుడే వేర్ల దగ్గర నీరు పోయండి. ఉదయం పోస్తే మంచిది. ఎక్కువ నీరు బయటకు పోయేలా చూడండి."] },
+  { image: "kitchen.jpg", en: ["Grow useful kitchen plants", "Use a small patch or pots for vegetables and herbs your family uses. Start with a few plants and add more as you learn."], te: ["ఇంట్లో వాడే మొక్కలు పెంచండి", "ఇంటి వంటకు ఉపయోగపడే కూరగాయలు, ఆకుకూరలను చిన్న స్థలంలో లేదా కుండీల్లో పెంచండి. మొదట కొన్ని మొక్కలతో మొదలుపెట్టండి."] },
+];
 
-      <header className="traditional-hero">
-        <h1>🌿 Traditional Gardening Practices</h1>
-        <p>
-          Discover the traditional ways of growing plants,
-          protecting nature and maintaining home gardens.
-        </p>
-      </header>
-
-      <section className="traditional-intro">
-        <h2>Introduction</h2>
-        <p>
-          Traditional gardening practices are methods that people
-          have followed for generations to grow plants, vegetables,
-          fruits and flowers around their homes. These practices
-          mainly use natural resources, local seeds, organic manure
-          and simple gardening techniques.
-        </p>
-        <img
-          src="intro.jpg"
-          alt="Home garden"
-        />
-      </section>
-
-      <section className="traditional-content">
-        <h2>1. Traditional Home Gardening</h2>
-        <img
-          src="traditional.jpg"
-          alt="Traditional home garden"
-        />
-        <p>
-          Earlier, many families grew vegetables, fruits, flowers
-          and medicinal plants near their houses. Small spaces,
-          backyards and courtyards were used for gardening.
-          Plants such as tomato, brinjal, chilli, spinach and
-          curry leaves were commonly grown.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>2. Natural Manure and Composting</h2>
-        <img
-          src="compost.jpg"
-          alt="Plants and compost"
-        />
-        <p>
-          Traditional gardeners used cow dung, dry leaves,
-          kitchen waste and other organic materials to prepare
-          natural manure. Compost improves soil fertility and
-          helps plants grow in a healthy way.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>3. Traditional Seed Saving</h2>
-        <img
-          src="save.jpg"
-          alt="Agricultural field"
-        />
-        <p>
-          Farmers and families collected seeds from healthy
-          plants after harvesting. The seeds were dried and
-          stored safely for the next planting season. This
-          practice helped preserve local varieties.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>4. Natural Pest Control</h2>
-        <img
-          src="pest-control.jpg"
-          alt="Green plants"
-        />
-        <p>
-          Traditional gardening used natural materials such as
-          neem leaves and neem-based preparations to help protect
-          plants from pests. Regularly checking leaves and removing
-          affected parts also helps maintain plant health.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>5. Traditional Watering Methods</h2>
-        <img
-          src="water.jpg"
-          alt="Watering plants"
-        />
-        <p>
-          Plants were watered using pots, buckets and stored
-          rainwater. People often watered plants during the
-          morning or evening to reduce water loss.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>6. Traditional Kitchen Gardens</h2>
-        <img
-          src="kitchen.jpg"
-          alt="Vegetable garden"
-        />
-        <p>
-          Kitchen gardens were maintained near homes to grow
-          fresh vegetables, fruits and herbs for daily use.
-          These gardens helped families get fresh food and
-          make useful use of available space.
-        </p>
-      </section>
-
-      <section className="traditional-content">
-        <h2>Importance of Traditional Gardening</h2>
-        <ul>
-          <li>Preserves traditional gardening knowledge.</li>
-          <li>Encourages the use of natural resources.</li>
-          <li>Helps grow fresh vegetables and fruits.</li>
-          <li>Reduces dependence on chemical fertilizers.</li>
-          <li>Encourages a healthy and green environment.</li>
-        </ul>
-      </section>
-
-      <section className="traditional-conclusion">
-        <h2>Conclusion</h2>
-        <p>
-          Traditional gardening practices are valuable methods
-          passed down through generations. By following and
-          preserving these practices, we can encourage home
-          gardening, protect nature and create a greener future.
-        </p>
-      </section>
-
-    </div>
-  );
+function TraditionalGardening({ language = "Telugu" }) {
+  const telugu = language === "Telugu";
+  return <main className="traditional-page" id="traditional-section" lang={telugu ? "te" : "en"}>
+    <header className="traditional-hero"><h1>🌿 {telugu ? "మన ఇంటి తోట పద్ధతులు" : "Traditional home gardening"}</h1><p>{telugu ? "మనకు తెలిసిన సులభమైన పద్ధతులతో మొక్కలను బాగా పెంచుకుందాం." : "Simple, familiar ways to care for a healthy home garden."}</p></header>
+    <div className="traditional-grid">{practices.map((practice, index) => {
+      const [title, description] = telugu ? practice.te : practice.en;
+      return <article className="traditional-content" key={practice.image}><img src={`/${practice.image}`} alt={title} loading="lazy" width="600" height="360" /><div><p className="practice-number">{telugu ? `పద్ధతి ${index + 1}` : `Step ${index + 1}`}</p><h2>{title}</h2><p>{description}</p></div></article>;
+    })}</div>
+    <aside className="traditional-conclusion"><h2>🌱 {telugu ? "రోజూ కొద్దిసేపు మొక్కలను చూడండి" : "Check your plants every day"}</h2><p>{telugu ? "ఆకులు, మట్టి, పురుగులను గమనించండి. సమస్య కనిపిస్తే ‘అడగండి’ పేజీలో మీ ప్రశ్నను మాట్లాడి అడగవచ్చు." : "Look at the leaves, soil and pests. If you notice a problem, open Ask and speak your question."}</p></aside>
+  </main>;
 }
-
 export default TraditionalGardening;

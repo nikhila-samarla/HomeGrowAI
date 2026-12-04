@@ -1,209 +1,92 @@
 import "./College.css";
 
-const highlights = [
-  { icon: "🏫", title: "Lush Green", subtitle: "Green Campus" },
-  { icon: "📚", title: "UG & PG", subtitle: "Programs Offered" },
-  { icon: "🤝", title: "MoU", subtitle: "Industry Collaborations" },
-  { icon: "🌐", title: "100 Mbps", subtitle: "Campus Wi-Fi" },
-];
+const content = {
+  Telugu: {
+    title: "మా కళాశాల",
+    name: "రామచంద్ర కాలేజ్ ఆఫ్ ఇంజినీరింగ్",
+    location: "ఏలూరు, ఆంధ్రప్రదేశ్",
+    intro: "విద్య, ప్రాయోగిక అనుభవం, కొత్త ఆలోచనలతో విద్యార్థులు ఎదిగేందుకు కళాశాల తోడ్పడుతుంది.",
+    imageAlt: "ఏలూరులోని రామచంద్ర కాలేజ్ ఆఫ్ ఇంజినీరింగ్ ప్రాంగణం",
+    projectTitle: "గ్రామానికి ఉపయోగపడే మా ప్రాజెక్ట్",
+    project: "మా సామాజిక సేవా ప్రాజెక్ట్‌లో భాగంగా HomeGrowAI రూపొందించాము. సూర్యారావుపేట గ్రామంలో ఇంటి తోటలు, పర్యావరణం పట్ల అవగాహన పెంచడం మా ఉద్దేశం.",
+    purpose: "ఇంటి దగ్గర ఉన్న స్థలంలో కూరగాయలు, పండ్లు, ఉపయోగపడే మొక్కలు పెంచుకునేలా కుటుంబాలను ప్రోత్సహిస్తున్నాము.",
+    ask: "మొక్కల గురించి అడగండి",
+    learningTitle: "చదువు, నైపుణ్యాలు",
+    learning: "కళాశాలలో ఇంజినీరింగ్ యూజీ, పీజీ కోర్సులు ఉన్నాయి. తరగతులు, ప్రాయోగిక పనులు, ప్రాజెక్టులు, అధ్యాపకుల మార్గదర్శకత్వం ద్వారా విద్యార్థులు నేర్చుకుంటారు.",
+    activitiesTitle: "విద్యార్థుల కార్యక్రమాలు",
+    activities: ["సాంకేతిక కార్యక్రమాలు", "విద్యార్థుల ప్రాజెక్టులు", "సదస్సులు, శిక్షణ కార్యక్రమాలు", "కలిసి పనిచేయడం, పోటీలు"],
+    facilitiesTitle: "సదుపాయాలు",
+    facilities: ["సదస్సులు, సమావేశాలు, శిక్షణ కార్యక్రమాలకు వసతులు", "తరగతి సదస్సులు, చర్చలు, క్విజ్‌లు", "విభాగ సంఘాల కార్యక్రమాలు", "పరిశ్రమ అవసరాలకు అనుగుణంగా బోధన", "చదువుతో పాటు ఇతర కార్యక్రమాలు", "సాంకేతిక వేదికలు, అభిరుచి సంఘాలు", "వ్యక్తిగత, వృత్తిపరమైన ఎదుగుదలకు సలహాలు", "విద్యా పర్యటనలు, తరగతి కార్యక్రమాలు"],
+    detailsTitle: "కళాశాల వివరాలు చూడండి",
+    details: [
+      ["కళాశాల పేరు", "Ramachandra College of Engineering (RCE)"],
+      ["ప్రాంతం", "ఏలూరు, ఆంధ్రప్రదేశ్"],
+      ["స్థాపకులు", "Narayana Educational Institutions"],
+      ["నిర్వహణ", "Genie Driven Educational Society"],
+      ["అనుబంధం", "JNTU Kakinada"],
+      ["రకం", "ప్రైవేట్ ఇంజినీరింగ్ కళాశాల, స్వయంప్రతిపత్తి సంస్థ"],
+      ["కోర్సులు", "యూజీ, పీజీ ఇంజినీరింగ్ కోర్సులు"],
+      ["ప్రాంగణం", "పచ్చదనంతో కూడిన ప్రాంగణం"],
+      ["సహకారాలు", "పరిశ్రమలతో అవగాహన ఒప్పందాలు"],
+      ["వై-ఫై", "100 Mbps"],
+    ],
+  },
+  English: {
+    title: "Our college",
+    name: "Ramachandra College of Engineering",
+    location: "Eluru, Andhra Pradesh",
+    intro: "The college supports students through education, practical experience and opportunities to develop new ideas.",
+    imageAlt: "Ramachandra College of Engineering campus in Eluru",
+    projectTitle: "Our community service project",
+    project: "We developed HomeGrowAI as part of our Community Service Project. Our project promotes home gardening and environmental awareness in Suryaraopeta village.",
+    purpose: "We encourage families to grow vegetables, fruits and useful plants in the space around their homes.",
+    ask: "Ask about your plants",
+    learningTitle: "Learning and skills",
+    learning: "The college offers undergraduate and postgraduate engineering programs. Students learn through classes, practical activities, projects and faculty guidance.",
+    activitiesTitle: "Student activities",
+    activities: ["Technical activities", "Student projects", "Seminars and workshops", "Teamwork and competitions"],
+    facilitiesTitle: "Facilities",
+    facilities: ["Spaces for seminars, conferences and workshops", "Classroom seminars, group discussions and quizzes", "Department association activities", "Industry-oriented teaching and learning", "Learning and extracurricular activities", "Technology forums and hobby clubs", "Counselling for personal and professional development", "Educational tours and classroom activities"],
+    detailsTitle: "View college details",
+    details: [
+      ["Institution", "Ramachandra College of Engineering (RCE)"],
+      ["Location", "Eluru, Andhra Pradesh"],
+      ["Founded by", "Narayana Educational Institutions"],
+      ["Managed by", "Genie Driven Educational Society"],
+      ["Affiliation", "JNTU Kakinada"],
+      ["Type", "Private engineering college, autonomous institution"],
+      ["Programs", "UG and PG engineering programs"],
+      ["Campus", "Green campus"],
+      ["Collaborations", "Industry memoranda of understanding"],
+      ["Wi-Fi", "100 Mbps"],
+    ],
+  },
+};
 
-const facilities = [
-  "Spacious infrastructure for seminars, conferences and workshops",
-  "Regular classroom seminars, group discussions and quizzes",
-  "Department association activities and professional activities",
-  "Industry-oriented teaching and learning process",
-  "Learning and extracurricular activities",
-  "Technology forums and hobby clubs",
-  "Counselling for professional and personal development",
-  "Educational tours and classroom learning activities",
-];
-
-function College() {
+function College({ language = "Telugu", onAsk }) {
+  const text = content[language] || content.Telugu;
   return (
-    <div className="college-page">
-
-      <section className="college-hero">
-        <div className="college-hero-content">
-          <span className="college-tag">🏛 ABOUT THE INSTITUTION</span>
-          <h1>
-            Ramachandra
-            <span> College of Engineering</span>
-          </h1>
-          <p>
-            A leading engineering institution committed to
-            education, innovation and shaping future engineers
-            who make a positive impact on society.
-          </p>
-          <div className="college-tags">
-            <span>📍 Eluru, Andhra Pradesh</span>
-            <span>🏛 Autonomous Institution</span>
-            <span>🎓 JNTU Kakinada Affiliated</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="college-highlights">
-        {highlights.map((item, index) => (
-          <div className="highlight-item" key={index}>
-            <span>{item.icon}</span>
-            <h2>{item.title}</h2>
-            <p>{item.subtitle}</p>
-          </div>
-        ))}
-      </section>
-
-      <div className="college-layout">
-
-        <main className="college-main">
-
-          <section className="college-section" id="institution">
-            <h2>🏛 About the Institution</h2>
-            <img
-              className="campus-photo"
-              src="/college-campus.jpg"
-              alt="Ramachandra College of Engineering campus"
-            />
-            <p>
-              Ramachandra College of Engineering (RCE) is located
-              in Eluru, Andhra Pradesh. The institution focuses on
-              providing quality engineering education and creating
-              opportunities for students to develop their knowledge,
-              skills and confidence.
-            </p>
-            <p>
-              The college aims to encourage academic learning,
-              practical experience, innovation and overall student
-              development.
-            </p>
-            <div className="college-info-banner">
-              <span>🏫</span>
-              <div>
-                <h3>Autonomous Institution</h3>
-                <p>
-                  An educational environment that encourages
-                  learning, technical development and innovation.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="college-section" id="academic">
-            <h2>🎓 Academic Excellence</h2>
-            <p>
-              The college provides undergraduate and postgraduate
-              engineering programs. Students are encouraged to
-              strengthen their technical knowledge through
-              classroom learning, practical activities and projects.
-            </p>
-            <blockquote>
-              Learning, innovation and practical experience help
-              students prepare for their future careers.
-            </blockquote>
-            <p>
-              Faculty guidance, academic activities and teamwork
-              support students in their educational journey.
-            </p>
-          </section>
-
-          <section className="college-section" id="achievements">
-            <h2>🏆 Student Achievements & Support</h2>
-            <p>
-              Students are encouraged to participate in technical
-              events, seminars, workshops, competitions and
-              extracurricular activities.
-            </p>
-            <div className="college-mini-grid">
-              <div>💡 Technical activities</div>
-              <div>👩‍💻 Student projects</div>
-              <div>🎤 Seminars and workshops</div>
-              <div>🤝 Teamwork and collaboration</div>
-            </div>
-          </section>
-
-          <section className="college-section" id="facilities">
-            <h2>🏫 Infrastructure & Facilities</h2>
-            <p>
-              The campus provides facilities and learning spaces
-              that support academic activities and student
-              development.
-            </p>
-            <div className="facility-grid">
-              {facilities.map((facility, index) => (
-                <div className="facility-item" key={index}>
-                  <span>☑️</span>
-                  {facility}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="college-csp">
-            <span>🌱</span>
-            <h2>Our Community Service Project</h2>
-            <h3>HomeGrowAI – Your AI-powered Home Gardening Assistant</h3>
-            <p>
-              As part of our Community Service Project, we developed
-              HomeGrowAI to encourage traditional home gardening.
-              The project helps families explore ways to grow
-              vegetables, fruits and useful plants in available
-              spaces at home.
-            </p>
-            <p>
-              Through this initiative, we aim to promote healthy
-              living, environmental awareness and the productive
-              use of natural resources.
-            </p>
-            <strong>🌿 Grow Green, Live Green!</strong>
-          </section>
-
-        </main>
-
-        <aside className="college-sidebar">
-          <div className="sidebar-card">
-            <h3>🏛 College at a Glance</h3>
-            <small>INSTITUTION</small>
-            <p>Ramachandra College of Engineering (RCE)</p>
-
-            <small>LOCATION</small>
-            <p>Eluru, Andhra Pradesh</p>
-
-            <small>FOUNDED BY</small>
-            <p>Narayana Educational Institutions</p>
-
-            <small>MANAGED BY</small>
-            <p>Genie Driven Educational Society</p>
-
-            <small>AFFILIATION</small>
-            <p>JNTU Kakinada</p>
-
-            <small>TYPE</small>
-            <p>Private Engineering College</p>
-
-            <small>PROGRAMS</small>
-            <p>UG & PG Engineering Programs</p>
-          </div>
-
-          <div className="sidebar-project">
-            <h3>🌱 CSP Village Project</h3>
-            <p>
-              Our Community Service Project promotes traditional
-              home gardening and environmental awareness in
-              Suryaraopeta village.
-            </p>
-            <span>HomeGrowAI 🌿</span>
-          </div>
-
-          <div className="sidebar-card page-links">
-            <h3>📋 On This Page</h3>
-            <a href="#institution">🏛 About the Institution</a>
-            <a href="#academic">🎓 Academic Excellence</a>
-            <a href="#achievements">🏆 Student Achievements</a>
-            <a href="#facilities">🏫 Infrastructure & Facilities</a>
-          </div>
-        </aside>
-
+    <main className="college-page" lang={language === "English" ? "en" : "te"}>
+      <div className="college-heading">
+        <span aria-hidden="true">🏫</span>
+        <p className="college-eyebrow">{text.title}</p>
+        <h1>{text.name}</h1>
+        <p className="college-location"><span aria-hidden="true">📍 </span>{text.location}</p>
+        <p>{text.intro}</p>
       </div>
-    </div>
+      <section className="college-project" aria-labelledby="college-project-title">
+        <h2 id="college-project-title"><span aria-hidden="true">🌱 </span>{text.projectTitle}</h2>
+        <p>{text.project}</p><p>{text.purpose}</p>
+        {onAsk && <button type="button" onClick={onAsk}><span aria-hidden="true">🎤 </span>{text.ask}</button>}
+      </section>
+      <img className="college-campus-photo" src="/college-campus.jpg" alt={text.imageAlt} loading="lazy" decoding="async" width="1080" height="540" />
+      <div className="college-card-grid">
+        <section className="college-card" aria-labelledby="college-learning-title"><h2 id="college-learning-title"><span aria-hidden="true">📚 </span>{text.learningTitle}</h2><p>{text.learning}</p></section>
+        <section className="college-card" aria-labelledby="college-activities-title"><h2 id="college-activities-title"><span aria-hidden="true">🤝 </span>{text.activitiesTitle}</h2><ul>{text.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul></section>
+      </div>
+      <section className="college-card" aria-labelledby="college-facilities-title"><h2 id="college-facilities-title">{text.facilitiesTitle}</h2><ul className="college-facilities">{text.facilities.map((facility) => <li key={facility}>{facility}</li>)}</ul></section>
+      <details className="college-details"><summary>{text.detailsTitle}</summary><dl>{text.details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>
+    </main>
   );
 }
 
