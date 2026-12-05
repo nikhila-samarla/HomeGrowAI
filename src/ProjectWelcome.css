@@ -1,0 +1,38 @@
+.app.presentation { padding-bottom: 0; }
+.project-welcome {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: #184e30;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 92% 87%, #91c98b88 0, transparent 46%),
+    radial-gradient(ellipse at 13% 23%, #d6f9a888 0, transparent 49%),
+    linear-gradient(120deg, #f1f8e1, #e3f1d8 59%, #cfe7c9);
+}
+.welcome-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(1350px, calc(100% - 64px)); margin: 0 auto; padding: 19px 0; }
+.welcome-brand { display: flex; align-items: center; gap: 14px; font-size: clamp(25px, 2.4vw, 37px); font-weight: 700; letter-spacing: -1.2px; }
+.welcome-brand > span { font-size: 39px; line-height: 1.3; }
+.welcome-header > p { margin: 0; font-size: 20px; font-weight: 500; color: #3c6043; }
+.welcome-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px 24px 54px; }
+.welcome-leaf { font-size: clamp(52px, 5vw, 78px); line-height: 1; margin: 6px 0 9px; }
+.welcome-eyebrow { margin: 0 0 32px; font-size: clamp(14px, 1.4vw, 20px); font-weight: 750; text-transform: uppercase; letter-spacing: 4px; color: #387348; }
+.welcome-hero h1 { margin: 0; font-size: clamp(48px, 7.15vw, 110px); line-height: 1.12; font-weight: 900; letter-spacing: -0.045em; color: #174e2d; }
+.welcome-hero h1 span { display: block; margin-top: 8px; color: #2d833e; }
+.welcome-description { max-width: 850px; margin: 42px 0 40px; color: #426147; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.8; }
+.welcome-enter { display: inline-flex; align-items: center; justify-content: center; gap: 22px; min-width: 288px; min-height: 76px; padding: 16px 32px; border: 2px solid #c0d5af; border-radius: 999px; background: linear-gradient(110deg, #29793f, #124f2d); color: #fff; font-size: 24px; font-weight: 750; box-shadow: 0 12px 30px #275a342b; }
+.welcome-enter:hover { background: #175d33; box-shadow: 0 14px 34px #275a3438; }
+.welcome-enter > span { font-size: 30px; font-weight: 400; line-height: 1; }
+.welcome-footer { padding: 14px 24px 20px; text-align: center; color: #526e51; font-size: 20px; }
+@media (max-width: 600px) {
+  .welcome-header { width: calc(100% - 36px); padding: 18px 0; gap: 12px; flex-wrap: wrap; }
+  .welcome-brand { font-size: 27px; gap: 8px; }
+  .welcome-brand > span { font-size: 31px; }
+  .welcome-header > p { width: 100%; padding-left: 40px; font-size: 15px; }
+  .welcome-hero { padding: 24px 20px 38px; }
+  .welcome-eyebrow { margin-bottom: 28px; font-size: 13px; letter-spacing: 2.7px; }
+  .welcome-hero h1 { font-size: clamp(42px, 11vw, 62px); }
+  .welcome-description { margin: 28px 0; font-size: 18px; line-height: 1.7; }
+  .welcome-enter { min-width: 0; width: min(290px, 100%); min-height: 66px; font-size: 21px; }
+  .welcome-footer { padding: 12px 24px 22px; font-size: 15px; line-height: 1.8; }
+}

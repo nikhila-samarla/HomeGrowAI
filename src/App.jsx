@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Home from "./Home";
+import ProjectWelcome from "./ProjectWelcome";
+import ProjectOverview from "./ProjectOverview";
 import About from "./About";
 import TraditionalGardening from "./TraditionalGardening";
 import MyGarden from "./MyGarden";
@@ -14,10 +16,10 @@ import { unlockOfflineSpeech, disposeOfflineSpeech } from "./offline-speech";
 import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
-const pageNames = ["assistant", "mygarden", "learn", "traditional", "micro", "progress", "games", "home", "about", "college", "contact"];
+const pageNames = ["intro", "project", "assistant", "mygarden", "learn", "traditional", "micro", "progress", "games", "home", "about", "college", "contact"];
 function initialPage() {
   const page = window.location.hash.slice(1);
-  return pageNames.includes(page) ? page : "assistant";
+  return pageNames.includes(page) ? page : "intro";
 }
 function initialLanguage() {
   try { return localStorage.getItem("homegrowai-language") === "English" ? "English" : "Telugu"; }
@@ -174,6 +176,7 @@ function App() {
   const voiceDialogRef = useRef(null);
   const wasVoiceOpenRef = useRef(false);
   const text = messages[language];
+  const isPresentation = currentPage === "intro" || currentPage === "project";
 
   const cancelWork = useCallback((resetState = true) => {
     sessionRef.current += 1;
@@ -202,9 +205,11 @@ function App() {
   useEffect(() => () => { cancelWork(false); disposeOfflineSpeech(); }, [cancelWork]);
 
   useEffect(() => {
-    document.documentElement.lang = language === "Telugu" ? "te" : "en";
-    document.title = language === "Telugu" ? "HomeGrowAI · మీ తోటకు సాయం" : "HomeGrowAI · Ask about your plants";
-  }, [language]);
+    document.documentElement.lang = isPresentation ? "en" : language === "Telugu" ? "te" : "en";
+    document.title = currentPage === "intro" ? "HomeGrowAI · Grow Green, Live Green"
+      : currentPage === "project" ? "HomeGrowAI · Project Description"
+      : language === "Telugu" ? "HomeGrowAI · మీ తోటకు సాయం" : "HomeGrowAI · Ask about your plants";
+  }, [language, currentPage, isPresentation]);
 
   useEffect(() => {
     const networkChanged = () => setOnline(navigator.onLine);
@@ -486,7 +491,7 @@ function App() {
 
   const te = language === "Telugu";
   const say = (telugu, english) => te ? telugu : english;
-  const morePages = [["home", "❔", "ఎలా వాడాలి", "How to use"], ["progress", "📊", "తోట ఎదుగుదల", "Garden progress"], ["games", "🎲", "నేర్చుకునే ఆటలు", "Learning games"], ["about", "🌱", "ఈ సేవ గురించి", "About this service"], ["college", "🏫", "మా కళాశాల", "Our college"], ["contact", "✉️", "సంప్రదించండి", "Contact"]];
+  const morePages = [["intro", "🌱", "ప్రాజెక్టు మొదటి పేజీ", "Project welcome"], ["project", "📋", "ప్రాజెక్టు వివరణ", "Project description"], ["home", "❔", "ఎలా వాడాలి", "How to use"], ["progress", "📊", "తోట ఎదుగుదల", "Garden progress"], ["games", "🎲", "నేర్చుకునే ఆటలు", "Learning games"], ["about", "🌱", "ఈ సేవ గురించి", "About this service"], ["college", "🏫", "మా కళాశాల", "Our college"], ["contact", "✉️", "సంప్రదించండి", "Contact"]];
   const voiceTitle = voiceMode === "recording" ? say("ఇప్పుడు మాట్లాడండి", "Speak now")
     : voiceMode === "permission" ? say("మైకు అనుమతి ఇవ్వండి", "Allow your microphone")
     : voiceMode === "transcribing" ? say("మీ మాటను అర్థం చేసుకుంటున్నాం", "Understanding your question")
@@ -494,10 +499,10 @@ function App() {
     : voiceMode === "error" ? say("మళ్లీ ప్రయత్నిద్దాం", "Let's try again") : say("మాట్లాడి అడగండి", "Ask by voice");
 
   return (
-    <div className="app" lang={te ? "te" : "en"}>
+    <div className={isPresentation ? "app presentation" : "app"} lang={isPresentation ? "en" : te ? "te" : "en"}>
       <div inert={voiceOpen || undefined}>
-        <a className="skip-link" href="#page-content" onClick={(event) => { event.preventDefault(); document.getElementById("page-content")?.focus(); }}>{say("విషయానికి వెళ్లండి", "Skip to content")}</a>
-        <header className="app-header">
+        <a className="skip-link" href="#page-content" onClick={(event) => { event.preventDefault(); document.getElementById("page-content")?.focus(); }}>{isPresentation ? "Skip to content" : say("విషయానికి వెళ్లండి", "Skip to content")}</a>
+        {!isPresentation && <><header className="app-header">
           <button className="brand" onClick={() => navigate("assistant")} aria-label={say("HomeGrowAI — ప్రశ్న అడగండి", "HomeGrowAI — ask a question")}><span aria-hidden="true">🌱</span><span>HomeGrowAI<small>{say("మీ తోటకు మీ భాషలో సాయం", "Plant help in your language")}</small></span></button>
           <div className="header-languages" role="group" aria-label={say("భాష ఎంచుకోండి", "Choose language")}>
             <button lang="te" aria-pressed={te} onClick={() => chooseLanguage("Telugu")}>తెలుగు</button>
@@ -513,7 +518,10 @@ function App() {
           <button className="close-menu" onClick={() => setMenuOpen(false)}>{say("మూసివేయండి", "Close menu")}</button>
         </nav>}
         {!online && <p className="offline-banner" role="status">{say("ఇంటర్నెట్ లేదు. కనెక్షన్ వచ్చాక మళ్లీ అడగండి. తోట చిట్కాలు చదవవచ్చు.", "You are offline. Reconnect to ask a question. You can still read the loaded gardening tips.")}</p>}
+        </>}
         <div id="page-content" tabIndex={-1}>
+          {currentPage === "intro" && <ProjectWelcome onEnter={() => navigate("project")} />}
+          {currentPage === "project" && <ProjectOverview onStart={() => navigate("assistant")} onBack={() => navigate("intro")} />}
           {currentPage === "assistant" && <main className="assistant-page">
             <header className="assistant-heading"><p className="eyebrow">{say("మీ మొక్కలు · మీ ప్రశ్నలు", "Your plants · your questions")}</p><h1>{say("మొక్కల గురించి అడగండి", "Ask about your plants")}</h1><p>{say("తెలుగులో చెప్పండి. సులభమైన సలహా పొందండి.", "Speak in your language. Get simple gardening help.")}</p></header>
             <section className="voice-first-card" aria-label={say("మాట్లాడి అడగండి", "Ask by voice")}>
@@ -549,7 +557,7 @@ function App() {
           {currentPage === "college" && <College language={language} onAsk={() => navigate("assistant")} />}
           {currentPage === "contact" && <main className="contact-section"><h1>{say("సంప్రదించండి", "Contact")}</h1><p>{say("ఈ ప్రాజెక్టు గురించి ప్రశ్నలు లేదా సూచనలు ఉంటే:", "For questions or suggestions about this project:")}</p><a href="mailto:homegrowai@gmail.com">✉️ homegrowai@gmail.com</a><p className="connection-note">{say("మొక్కల గురించి అడగడానికి మైకు గుర్తును నొక్కండి.", "Tap Ask to get help with your plants.")}</p><button className="ask-btn" onClick={() => navigate("assistant")}>{say("ప్రశ్న అడగండి", "Ask a question")}</button></main>}
         </div>
-        <footer className="app-footer"><p>{say("🌱 సులభమైన తోట సాయం · తెలుగు, English", "🌱 Simple gardening help · Telugu & English")}</p></footer>
+        {!isPresentation && <footer className="app-footer"><p>{say("🌱 సులభమైన తోట సాయం · తెలుగు, English", "🌱 Simple gardening help · Telugu & English")}</p></footer>}
       </div>
       {voiceOpen && <div className="voice-overlay"><section className={"voice-dialog " + (voiceMode === "review" ? "review-dialog" : "")} ref={voiceDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="voice-title" onKeyDown={(event) => {
         if (event.key === "Escape") { event.preventDefault(); cancelVoice(); }
