@@ -55,14 +55,19 @@ function ProjectOverview({ onStart, onBack }) {
             <p className="project-overview-introduction">HomeGrowAI is an AI-assisted home gardening project that helps people ask plant-care questions, learn practical gardening methods and keep a simple record of their plants.</p>
             <p className="project-overview-language-note"><span aria-hidden="true">🌿</span> Gardening help in English and Telugu.</p>
           </div>
-          <aside className="project-overview-purpose" aria-labelledby="project-purpose-title">
+          <figure className="project-overview-photo">
+            <img src="/project-garden.jpg" width="1284" height="1016" alt="Tomatoes, chillies, leafy vegetables and flowers growing in green containers on a rooftop garden." decoding="async" />
+            <figcaption>Growing a greener home, one plant at a time.</figcaption>
+          </figure>
+        </section>
+
+        <aside className="project-overview-purpose" aria-labelledby="project-purpose-title">
             <span className="project-overview-purpose-symbol" aria-hidden="true">↗</span>
             <p className="project-overview-eyebrow">OUR PURPOSE</p>
             <h2 id="project-purpose-title">Make the next step easier.</h2>
             <p>When should I water? Does this plant need more sunlight? What should I check when leaves turn yellow?</p>
             <p>We bring simple guidance and gardening knowledge together to help families care for plants in the space they have.</p>
-          </aside>
-        </section>
+        </aside>
 
         <section className="project-overview-features" aria-labelledby="project-features-title">
           <div className="project-overview-section-heading"><p className="project-overview-eyebrow">WHAT YOU CAN DO</p><h2 id="project-features-title">A helping hand, from question to garden.</h2></div>
