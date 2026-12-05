@@ -17,7 +17,7 @@ import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 const pageNames = ["intro", "project", "assistant", "mygarden", "learn", "traditional", "micro", "progress", "games", "home", "about", "college", "contact"];
-function initialPage() {
+function pageFromLocation() {
   const page = window.location.hash.slice(1);
   return pageNames.includes(page) ? page : "intro";
 }
@@ -144,7 +144,7 @@ function VoiceLanguageOptions({ language, onChange, disabled = false }) {
 }
 
 function App() {
-  const [currentPage, setCurrentPage] = useState(initialPage);
+  const [currentPage, setCurrentPage] = useState("intro");
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState(initialLanguage);
   const [typingOpen, setTypingOpen] = useState(false);
@@ -205,6 +205,12 @@ function App() {
   useEffect(() => () => { cancelWork(false); disposeOfflineSpeech(); }, [cancelWork]);
 
   useEffect(() => {
+    // A restored or bookmarked inner-page URL must still start at Enter Project.
+    // Replacing this entry preserves normal Back/Forward navigation after entry.
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = isPresentation ? "en" : language === "Telugu" ? "te" : "en";
     document.title = currentPage === "intro" ? "HomeGrowAI · Grow Green, Live Green"
       : currentPage === "project" ? "HomeGrowAI · Project Description"
@@ -226,7 +232,7 @@ function App() {
 
   useEffect(() => {
     const historyChanged = () => {
-      const page = initialPage();
+      const page = pageFromLocation();
       if (page !== currentPage) { cancelWork(); setCurrentPage(page); setMenuOpen(false); }
     };
     window.addEventListener("popstate", historyChanged);
